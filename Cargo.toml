@@ -1,0 +1,29 @@
+[package]
+name = "keildbg-rs"
+version = "0.4.1"
+rust-version = "1.101"
+edition = "2021"
+description = "Keil UVSOCK command line tool with gated read, control, project, flash, write, eval and cmd operations"
+publish = false
+
+[lib]
+name = "keildbg_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "keildbg-rs"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+roxmltree = "0.20"
+encoding_rs = "0.8"
+sha2 = "0.10"
+fs2 = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows-sys = { version = "0.48", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Pipes", "Win32_System_Memory", "Win32_System_Threading", "Win32_System_RemoteDesktop"] }
+
+[profile.release]
+strip = "symbols"

@@ -4,7 +4,24 @@
 
 [Windows 便携包](dist/keildbg-rs-0.4.1-windows-x64.zip) · [SHA-256](dist/keildbg-rs-0.4.1-windows-x64.zip.sha256) · [技能包](dist/keildbg-skill-0.4.1.zip) · [技能包校验值](dist/keildbg-skill-0.4.1.zip.sha256)
 
-## 本地使用
+## 一键安装（Windows x64，Codex）
+
+克隆仓库，或通过 GitHub 的 **Code → Download ZIP** 下载并解压整个仓库。在包含 [install.ps1](install.ps1) 的目录里打开 PowerShell，确认来源和脚本内容后运行以下命令。
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1
+~~~
+
+脚本从本地 `dist` 校验两个 ZIP 的 SHA-256，解压并检查程序版本，再为当前用户安装以下文件。无需管理员权限、Rust 或 Python，执行策略只对本次进程生效。
+
+- 程序安装到 `%LOCALAPPDATA%\Programs\keildbg\keildbg-rs.exe`。
+- 技能安装到 `%USERPROFILE%\.agents\skills\keildbg\SKILL.md`。
+
+已有文件一致时自动跳过。若文件不同或不完整，脚本会停止，请先备份并移走提示的目录。若 Windows 拦截了下载的脚本，请核对来源与内容后在文件属性中解除锁定，或按下文手动安装。
+
+安装后新开 Codex 会话即可加载技能。脚本仅在本机检查 Keil 和默认端口 4823 的监听状态，不连接板卡。在线调试前请在 Keil 的 **Edit → Configuration → Other** 中核对 UVSOCK 与端口，修改后重启 Keil 并打开工程。
+
+## 手动安装与本地使用
 
 核对下载包的 SHA-256，解压便携包后在 EXE 所在目录打开 PowerShell。以下命令不连接板卡。
 

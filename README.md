@@ -1,6 +1,6 @@
-# keildbg-rs M7.1
+# keildbg-rs v1.0.0
 
-适用于 Windows x64 的 Keil µVision 命令行工具与 AI 技能。Rust 版本为 `0.4.1`。通过 UVSOCK 查询调试状态、读取变量和寄存器、管理断点，也可在授权后控制调试、编译或下载。
+适用于 Windows x64 的 Keil µVision 命令行工具与 AI 技能。通过 UVSOCK 查询调试状态、读取变量和寄存器、管理断点，也可在授权后控制调试、编译或下载。
 
 [Windows 便携包](dist/keildbg-rs-0.4.1-windows-x64.zip) · [SHA-256](dist/keildbg-rs-0.4.1-windows-x64.zip.sha256) · [技能包](dist/keildbg-skill-0.4.1.zip) · [技能包校验值](dist/keildbg-skill-0.4.1.zip.sha256)
 

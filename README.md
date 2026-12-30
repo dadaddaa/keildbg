@@ -47,3 +47,25 @@ python -B tests/register_profiles.py --exe $exe
 ~~~
 
 日志和测试报告可能包含设备信息及本机路径，分享前请逐项核对。
+
+## 项目来源与修改说明
+
+keildbg-rs 从原有的 Python 命令行工具 *keildbg.py* 重构而来。旧版调用 mdkdebug 的调试客户端和构建模块。新版沿用常用命令和 JSON 输出方式，用 Rust 实现 UVSOCK 通信与工程操作，可独立运行。
+
+| 参考项目 | 参考范围 |
+| --- | --- |
+| [xw1998/mdk_agent_mcp](https://github.com/xw1998/mdk_agent_mcp/tree/4349519ec6f2b2151b242dc0136c9f341bddc4ec)（MIT，提交 4349519） | 参考 UVSOCK 帧格式、调试客户端和工程构建流程。迁移时使用该项目的模拟服务器对照新旧命令行为。 |
+| [KeilAssistant](https://gitee.com/keyoushide/keil-assistant) | mdk_agent_mcp 在 [uvsock.py](https://github.com/xw1998/mdk_agent_mcp/blob/4349519ec6f2b2151b242dc0136c9f341bddc4ec/mdkdebug/uvsock.py#L5) 中注明的协议参考来源。 |
+| [name11135/debug-keil-uvsc](https://github.com/name11135/debug-keil-uvsc) | 设计阶段用于对照 UVSC 接口和模拟测试场景。当前调试后端直接使用 UVSOCK，无需加载 UVSC64.dll。 |
+
+Rust 版还做了以下改进。
+
+- 按需启动后台服务，复用 Keil 连接。记住当前连接可用的寄存器表达式，每次查询都重新读取数值。
+- 改进工程启动、运行中退出调试和空断点列表识别，增加烧录与内存写入前的检查。
+- 为 AI 调用提供结构化 JSON 输出和配套技能，增加离线回归测试，并对调试流程进行实板验证。
+
+感谢以上项目的开发者和贡献者。
+
+## 许可证
+
+本项目的 Rust 工具、配套技能及原创文档采用 [MIT 许可证](LICENSE)，版权归 dadaddaa 所有（2026 年）。上游项目与第三方依赖保留各自的版权和许可条款，详见[第三方声明](docs/THIRD-PARTY.txt)。

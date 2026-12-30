@@ -4,6 +4,7 @@ version = "0.4.1"
 rust-version = "1.101"
 edition = "2021"
 description = "Keil UVSOCK command line tool with gated read, control, project, flash, write, eval and cmd operations"
+license = "MIT"
 publish = false
 
 [lib]
